@@ -12,15 +12,25 @@
   </head>
   <body>
     <main>
-      <div class="countdown" aria-label="Time remaining" role="timer" aria-live="off">
-        <div class="unit"><span class="number" id="days">--</span><span class="label">days</span></div>
-        <span class="separator" aria-hidden="true">:</span>
-        <div class="unit"><span class="number" id="hours">--</span><span class="label">hours</span></div>
-        <span class="separator" aria-hidden="true">:</span>
-        <div class="unit"><span class="number" id="minutes">--</span><span class="label">mins</span></div>
-        <span class="separator" aria-hidden="true">:</span>
-        <div class="unit"><span class="number" id="seconds">--</span><span class="label">secs</span></div>
-      </div>
+      <section class="counter" aria-labelledby="time-heading">
+        <h1 id="time-heading">Time left</h1>
+        <div class="countdown" aria-label="Time remaining" role="timer" aria-live="off">
+          <div class="unit"><span class="number" id="days">--</span><span class="label">days</span></div>
+          <span class="separator" aria-hidden="true">:</span>
+          <div class="unit"><span class="number" id="hours">--</span><span class="label">hours</span></div>
+          <span class="separator" aria-hidden="true">:</span>
+          <div class="unit"><span class="number" id="minutes">--</span><span class="label">mins</span></div>
+          <span class="separator" aria-hidden="true">:</span>
+          <div class="unit"><span class="number" id="seconds">--</span><span class="label">secs</span></div>
+        </div>
+      </section>
+      <section class="counter workday-counter" aria-labelledby="workday-heading">
+        <h2 id="workday-heading">Working days until 1 February</h2>
+        <div class="workday-countdown" role="timer" aria-label="Scheduled workdays remaining" aria-live="off">
+          <span class="workday-number" id="workdays">--</span>
+          <span class="workday-label">workdays</span>
+        </div>
+      </section>
       <p class="sr-only" id="status" role="status"></p>
       <noscript><p>Enable JavaScript to run the countdown.</p></noscript>
     </main>

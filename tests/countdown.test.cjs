@@ -7,7 +7,7 @@ const { runInNewContext } = require("node:vm");
 const filename = join(__dirname, "../site/countdown.js");
 const source = readFileSync(filename, "utf8");
 const target = new Date("2027-02-01T00:00:00").getTime();
-const unitIds = ["days", "hours", "minutes", "seconds"];
+const unitIds = ["days", "hours", "minutes", "seconds", "workdays"];
 
 function loadCountdown(now) {
   const elements = Object.fromEntries(
@@ -37,7 +37,8 @@ function loadCountdown(now) {
 
   return {
     timers,
-    values: () => unitIds.map((id) => elements[id].textContent),
+    values: () => unitIds.slice(0, 4).map((id) => elements[id].textContent),
+    workdays: () => elements.workdays.textContent,
     status: () => elements.status.textContent,
     setNow(value) { now = value; },
     tick() {
@@ -126,3 +127,20 @@ test("becoming visible refreshes elapsed time without waiting for a timer tick",
   assert.notEqual(countdown.status().trim(), "");
   assert.equal(countdown.timers.size, 0);
 });
+
+for (const [date, expected] of [
+  [new Date(2026, 11, 14), "19"],
+  [new Date(2026, 11, 15), "18"],
+  [new Date(2026, 11, 21), "15"],
+  [new Date(2026, 11, 28), "12"],
+  [new Date(2027, 0, 4), "12"],
+  [new Date(2027, 0, 11), "7"],
+  [new Date(2027, 0, 18), "3"],
+  [new Date(2027, 0, 25), "0"],
+  [new Date(2027, 1, 1), "0"],
+]) {
+  test(`shows ${expected} scheduled workdays on ${date.toDateString()}`, () => {
+    const countdown = loadCountdown(date.getTime());
+    assert.equal(countdown.workdays(), expected);
+  });
+}
