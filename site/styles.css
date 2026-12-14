@@ -61,12 +61,6 @@ h1, h2 {
   text-shadow: 0 0 24px #75fbaa26;
 }
 
-.workday-label {
-  color: #7a9c86;
-  font-size: clamp(12px, 1.5vw, 16px);
-  letter-spacing: 0.1em;
-}
-
 .label {
   display: block;
   margin-top: 20px;
